@@ -1,0 +1,153 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500&display=swap');
+
+/* -------------------
+   THEME VARIABLES
+------------------- */
+:root {
+  /* Background */
+  --bg-gradient: linear-gradient(135deg, #1B3C53, #234C6A, #456882);
+
+  /* Calculator box */
+  --calc-bg: rgba(255, 255, 255, 0.05);
+  --calc-border: rgba(255, 255, 255, 0.15);
+  --calc-radius: 18px;
+  --calc-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+  --calc-blur: 12px;
+
+  /* Screen */
+  --screen-bg: rgba(0, 0, 0, 0.35);
+  --screen-color: #D2C1B6;
+  --screen-radius: 10px;
+  --screen-font-size: 34px;
+  --screen-shadow: inset 0 0 12px rgba(0, 0, 0, 0.7);
+
+  /* Buttons */
+  --btn-size: 65px;
+  --btn-radius: 14px;
+  --btn-bg: rgba(255, 255, 255, 0.1);
+  --btn-color: #fff;
+  --btn-hover: rgba(255, 255, 255, 0.25);
+  --btn-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+
+  /* Special buttons */
+  --operator-color: #ffae00;
+  --equal-bg: linear-gradient(135deg, #ff416c, #ff4b2b);
+  --equal-color: #fff;
+  --equal-shadow: 0 4px 15px rgba(255, 75, 43, 0.8);
+
+  --font: 'Poppins', sans-serif;
+}
+
+/* -------------------
+   GLOBAL STYLES
+------------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: var(--font);
+}
+
+body {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--bg-gradient);
+  overflow: hidden;
+}
+
+/* -------------------
+   CALCULATOR
+------------------- */
+.calculator {
+  background: var(--calc-bg);
+  border: 1px solid var(--calc-border);
+  border-radius: var(--calc-radius);
+  box-shadow: var(--calc-shadow);
+  backdrop-filter: blur(var(--calc-blur));
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 330px;       /* fixed width to remove extra right gap */
+  margin: auto;       /* center perfectly */
+  animation: floatUp 1.2s ease-out;
+}
+
+@keyframes floatUp {
+  from {
+    transform: translateY(50px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* -------------------
+   INPUT SCREEN
+------------------- */
+input {
+  width: 100%;
+  border: none;
+  padding: 18px;
+  background: var(--screen-bg);
+  box-shadow: var(--screen-shadow);
+  font-size: var(--screen-font-size);
+  text-align: right;
+  border-radius: var(--screen-radius);
+  color: var(--screen-color);
+  outline: none;
+  letter-spacing: 1.5px;
+}
+
+input::placeholder {
+  color: var(--screen-color);
+  opacity: 0.5;
+}
+
+/* -------------------
+   BUTTONS
+------------------- */
+.calculator div {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+button {
+  border: none;
+  width: 100%;
+  height: var(--btn-size);
+  border-radius: var(--btn-radius);
+  background: var(--btn-bg);
+  color: var(--btn-color);
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: var(--btn-shadow);
+  transition: all 0.25s ease;
+}
+
+button:hover {
+  background: var(--btn-hover);
+  transform: scale(1.05);
+}
+
+.operator {
+  color: var(--operator-color);
+}
+
+.equalBtn {
+  background: var(--equal-bg);
+  color: var(--equal-color);
+  box-shadow: var(--equal-shadow);
+  font-weight: bold;
+  grid-column: span 1;
+}
+
+
+
+
